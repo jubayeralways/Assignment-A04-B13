@@ -1,33 +1,164 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Payoo | Home</title>
-        <!-- fav icon. -->
-        <link rel="shortcut icon" href="images/jobs.png" type="image/x-icon">
-        <!-- fav icon. -->
-        <!-- tailwind & daisy link ... -->
-        <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet"
-            type="text/css" />
-        <script
-            src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <!-- tailwind & daisy link ... -->
-        <!-- font icon link -->
-        <link rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-            crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <!-- font icon link -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Placement Agency</title>
+    <!-- fav icon. -->
+    <link rel="shortcut icon" href="images/jobs.png" type="image/x-icon">
+    <!-- fav icon. -->
+    <!-- tailwind & daisy link ... -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet"
+      type="text/css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- tailwind & daisy link ... -->
+    <!-- google font ? -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet">
+    <!-- google font ? -->
 
-        <style>
+    <style>
             *{
-                font-family: "Outfit", sans-serif;
+                font-family: "Inter", sans-serif;
             }
         </style>
 
-    </head>
-    <body class="min-h-screen max-w-md bg-base-200 mx-auto">
+  </head>
+  <body class="min-h-screen max-w-md bg-base-200 mx-auto p-4">
 
-    </body>
+    <section>
+      <div class="max-w-3xl mx-auto">
+
+        <!-- Header-text -->
+        <h1 class="text-3xl  font-bold mb-6">Job Application Tracker</h1>
+        <!-- Header-text -->
+
+        <!-- header  -->
+        <div class="grid grid-cols-3 gap-4 mb-10 mx-auto">
+
+          <div class="stat bg-base-100 rounded-box shadow">
+            <div class="stat-title">Total</div>
+            <div class="stat-value" id="totalCount"> 0 </div>
+          </div>
+
+          <div class="stat bg-base-100 rounded-box shadow">
+            <div class="stat-title">Interview</div>
+            <div class="stat-value text-success"
+              id="interviewCount"> 0 </div>
+          </div>
+
+          <div class="stat bg-base-100 rounded-box shadow">
+            <div class="stat-title">Rejected</div>
+            <div class="stat-value text-error"
+              id="rejectedCount"> 0 </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ...Job  -->
+    <div id="jobContainer" class="space-y-4"></div>
+    <!-- ...Job  -->
+
+    <script>
+
+const jobs =[
+  {
+    company: "Mobile First Corp",
+    title: "React Native Developer",
+    salary: "$130,000 - $175,000",
+    status: "not applied"
+  },
+
+  {
+    company: "WebFlow Agency",
+    title: "Web Designer & Developer",
+    salary: "$90,000 - $120,000",
+    status: "not applied"
+  },
+
+  {
+    company: "DataViz Solutions",
+    title: "Data Visualization Specialist",
+    salary: "$125,000 - $165,000",
+    status: "not applied"
+  },
+
+  {
+    company: "CloudFirst Inc",
+    title: "Backend Developer",
+    salary: "$140,000 - $190,000",
+    status: "not applied"
+  },
+
+  {
+    company: "Crative It Institute",
+    title: "Fonted Developer",
+    salary: "$80,000 - $100,000",
+    status: "not applied"
+  }
+ 
+];
+
+const jobContainer = document.getElementById("jobContainer");
+
+function renderJobs() {
+  jobContainer.innerHTML = "";
+
+  let interview = 0;
+  let rejected = 0;
+
+  jobs.forEach((job, index) => {
+
+    if (job.status === "interview") interview++;
+    if (job.status === "rejected") rejected++;
+
+    jobContainer.innerHTML += `
+      <div class="card bg-base-100 shadow">
+        <div class="card-body">
+          <h2 class="card-title">${job.company}</h2>
+          <p>${job.title}</p>
+          <p class="text-sm text-gray-500">${job.salary}</p>
+
+         <div class="badge badge-outline mt-2">${job.status.toUpperCase()}</div>
+
+          <div class="card-actions justify-end mt-4">
+            <button class="btn btn-success btn-sm" onclick="setInterview(${index})">
+       Interview
+     </button>
+          <button class="btn btn-error btn-sm" onclick="setRejected(${index})">
+        Rejected
+           </button>
+       </div>
+     </div>
+     </div>
+    `;
+  });
+
+  document.getElementById("totalCount").innerText = jobs.length;
+  document.getElementById("interviewCount").innerText = interview;
+  document.getElementById("rejectedCount").innerText = rejected;
+}
+
+function setInterview(index) {
+  jobs[index].status = "interview";
+  renderJobs();
+}
+
+function setRejected(index) {
+  jobs[index].status = "rejected";
+  renderJobs();
+}
+
+renderJobs();
+
+</script>
+
+  </body>
+
 </html>
